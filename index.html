@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AT STORE | Accesorios & Tecnología</title>
+  <title>AT STORE | Catálogo</title>
   <style>
     :root {
       --bg: #090b10;
@@ -20,7 +20,6 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
     body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 60px; }
 
-    /* Navbar */
     header {
       position: sticky; top: 0; z-index: 20;
       background: rgba(9, 11, 16, 0.92); backdrop-filter: blur(10px);
@@ -38,23 +37,22 @@
     .brand span { font-size: 12px; color: var(--muted); display: block; }
 
     .nav-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    input, select {
+    input[type="text"], input[type="number"] {
       background: var(--surface); border: 1px solid var(--border); color: var(--text);
       padding: 9px 12px; border-radius: 8px; font-size: 14px; outline: none;
     }
-    input:focus, select:focus { border-color: var(--primary); }
-    button {
+    input:focus { border-color: var(--primary); }
+    button, .file-btn {
       background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
       padding: 9px 14px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer;
-      transition: 0.15s;
+      transition: 0.15s; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
-    button:hover { border-color: var(--primary); }
+    button:hover, .file-btn:hover { border-color: var(--primary); }
     button.btn-primary { background: var(--primary); color: #051018; border: none; }
     button.btn-primary:hover { background: var(--primary-dark); }
     button.btn-green { background: var(--green); color: #041f14; border: none; }
     button.btn-red { background: var(--red); color: #fff; border: none; }
 
-    /* Categorías */
     .cats {
       max-width: 1120px; margin: 20px auto 0; padding: 0 20px;
       display: flex; gap: 8px; overflow-x: auto;
@@ -65,7 +63,6 @@
     }
     .cat-btn.active { background: var(--primary); color: #051018; border-color: var(--primary); }
 
-    /* Contenedor */
     main { max-width: 1120px; margin: 20px auto; padding: 0 20px; }
     .bar {
       display: flex; justify-content: space-between; align-items: center;
@@ -90,7 +87,6 @@
     .desc { font-size: 13px; color: var(--muted); flex: 1; }
     .price { font-size: 20px; font-weight: 800; margin-top: 4px; }
 
-    /* Admin Panel */
     #adminBox {
       display: none; background: var(--surface); border: 1px solid var(--primary);
       border-radius: 14px; padding: 18px; margin-bottom: 24px;
@@ -99,8 +95,15 @@
     .admin-inputs {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin: 12px 0;
     }
+    .photo-box {
+      display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+      background: var(--surface-2); padding: 10px; border-radius: 10px; margin-bottom: 12px;
+    }
+    #previewThumb {
+      width: 44px; height: 44px; border-radius: 8px; object-fit: cover;
+      display: none; border: 1px solid var(--primary);
+    }
 
-    /* Drawer Carrito */
     #cartDrawer {
       position: fixed; top: 0; right: -380px; width: 350px; max-width: 92vw; height: 100vh;
       background: var(--surface); border-left: 1px solid var(--border); z-index: 50;
@@ -121,7 +124,7 @@
       <div class="logo-box">AT</div>
       <div>
         <h1>AT STORE</h1>
-        <span>Fundas · Cargadores · Auriculares · Celulares</span>
+        <span>Catálogo Online</span>
       </div>
     </div>
     <div class="nav-actions">
@@ -131,32 +134,33 @@
     </div>
   </header>
 
-  <div class="cats" id="catBar">
-    <button class="cat-btn active" onclick="setCat('Todos', this)">Todos</button>
-    <button class="cat-btn" onclick="setCat('Fundas', this)">Fundas</button>
-    <button class="cat-btn" onclick="setCat('Cargadores', this)">Cargadores</button>
-    <button class="cat-btn" onclick="setCat('Auriculares', this)">Auriculares</button>
-    <button class="cat-btn" onclick="setCat('Celulares', this)">Celulares</button>
-  </div>
+  <div class="cats" id="catBar"></div>
 
   <main>
     <section id="adminBox">
       <h3>Panel de Administración — AT STORE</h3>
       <p style="font-size:13px; color:var(--muted); margin-top:4px;">
-        Cargá o editá productos acá. Al terminar, tocá <b>Descargar index.html</b> y reemplazalo en tu repositorio.
+        Elegí una foto de tu dispositivo (o pegá una imagen con Ctrl+V) y escribí la categoría que quieras. Al terminar, tocá <b>Descargar index.html</b> y subilo a GitHub.
       </p>
       <div class="admin-inputs">
         <input type="text" id="fName" placeholder="Nombre del producto" />
-        <select id="fCat">
-          <option value="Fundas">Fundas</option>
-          <option value="Cargadores">Cargadores</option>
-          <option value="Auriculares">Auriculares</option>
-          <option value="Celulares">Celulares</option>
-        </select>
+        <input type="text" id="fCat" list="catSuggestions" placeholder="Categoría (opcional, ej: Accesorios)" />
+        <datalist id="catSuggestions"></datalist>
         <input type="number" id="fPrice" placeholder="Precio en $" />
-        <input type="text" id="fImg" placeholder="Link de foto (opcional)" />
-        <input type="text" id="fDesc" placeholder="Detalle corto (ej: Compatible iPhone 13/14)" />
+        <input type="text" id="fDesc" placeholder="Detalle corto (opcional)" />
       </div>
+
+      <div class="photo-box">
+        <label class="file-btn">
+          📷 Elegir foto de tu PC / Celu
+          <input type="file" id="fFile" accept="image/*" hidden onchange="handleFile(this.files[0])" />
+        </label>
+        <span style="font-size:12px; color:var(--muted);">o</span>
+        <input type="text" id="fImg" placeholder="Pegar link de foto (opcional)" style="flex:1; min-width:180px;" oninput="previewUrl(this.value)" />
+        <img id="previewThumb" alt="Vista previa" />
+        <span id="photoStatus" style="font-size:12px; color:var(--primary);"></span>
+      </div>
+
       <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
         <label style="font-size:13px;"><input type="checkbox" id="fStock" checked /> En stock</label>
         <button class="btn-primary" onclick="addProd()">+ Agregar al catálogo</button>
@@ -191,22 +195,78 @@
     const WHATSAPP = "5492244000000"; // Poné tu número real con 549 + código de área + número
     const CLAVE_ADMIN = "2026";       // Clave para abrir el panel Admin
 
-    let ITEMS = [
-      { id: 1, name: "Funda Silicona Case", cat: "Fundas", price: 11500, desc: "Interior aterciopelado, varios colores.", img: "https://images.unsplash.com/photo-1603313011101-320f26a4f7f6?w=600&q=80", stock: true },
-      { id: 2, name: "Cargador Carga Rápida 20W", cat: "Cargadores", price: 18000, desc: "Entrada USB-C Power Delivery.", img: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=600&q=80", stock: true },
-      { id: 3, name: "Auriculares Inalámbricos Pro", cat: "Auriculares", price: 29000, desc: "Estuche de carga + cancelación de ruido.", img: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=600&q=80", stock: true }
-    ];
+    let ITEMS = [];
   </script>
 
   <script>
     let currentCat = "Todos";
     let adminMode = false;
     let cart = [];
+    let uploadedDataUrl = "";
 
-    function setCat(cat, btn) {
+    function handleFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const maxW = 700;
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          uploadedDataUrl = canvas.toDataURL("image/jpeg", 0.78);
+          document.getElementById("fImg").value = "";
+          showPreview(uploadedDataUrl, "Foto lista ✓");
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function previewUrl(url) {
+      uploadedDataUrl = "";
+      if (url.trim()) showPreview(url.trim(), "Link cargado");
+      else {
+        document.getElementById("previewThumb").style.display = "none";
+        document.getElementById("photoStatus").textContent = "";
+      }
+    }
+
+    function showPreview(src, label) {
+      const thumb = document.getElementById("previewThumb");
+      thumb.src = src;
+      thumb.style.display = "block";
+      document.getElementById("photoStatus").textContent = label;
+    }
+
+    // Permite pegar una captura directa con Ctrl+V cuando estás en Admin
+    window.addEventListener("paste", e => {
+      if (!adminMode) return;
+      const item = [...(e.clipboardData?.items || [])].find(i => i.type.startsWith("image/"));
+      if (item) handleFile(item.getAsFile());
+    });
+
+    function renderCats() {
+      const cats = [...new Set(ITEMS.map(i => (i.cat || "").trim()).filter(Boolean))];
+      document.getElementById("catSuggestions").innerHTML = cats.map(c => `<option value="${c}">`).join("");
+
+      const bar = document.getElementById("catBar");
+      if (!cats.length) {
+        bar.innerHTML = "";
+        currentCat = "Todos";
+        return;
+      }
+      if (currentCat !== "Todos" && !cats.includes(currentCat)) currentCat = "Todos";
+      const all = ["Todos", ...cats];
+      bar.innerHTML = all.map(c => `
+        <button class="cat-btn ${currentCat === c ? "active" : ""}" onclick="setCat('${c.replace(/'/g, "\\'")}')">${c}</button>
+      `).join("");
+    }
+
+    function setCat(cat) {
       currentCat = cat;
-      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
       render();
     }
 
@@ -223,15 +283,18 @@
 
     function addProd() {
       const name = document.getElementById("fName").value.trim();
-      const cat = document.getElementById("fCat").value;
+      const cat = document.getElementById("fCat").value.trim();
       const price = Number(document.getElementById("fPrice").value);
-      const img = document.getElementById("fImg").value.trim() || "https://placehold.co/600x400/121620/00e5ff?text=AT+STORE";
+      const img = uploadedDataUrl || document.getElementById("fImg").value.trim() || "https://placehold.co/600x400/121620/00e5ff?text=AT+STORE";
       const desc = document.getElementById("fDesc").value.trim();
       const stock = document.getElementById("fStock").checked;
       if (!name || !price) return alert("Completá nombre y precio.");
 
       ITEMS.unshift({ id: Date.now(), name, cat, price, desc, img, stock });
-      ["fName", "fPrice", "fImg", "fDesc"].forEach(id => document.getElementById(id).value = "");
+      ["fName", "fCat", "fPrice", "fImg", "fDesc", "fFile"].forEach(id => document.getElementById(id).value = "");
+      uploadedDataUrl = "";
+      document.getElementById("previewThumb").style.display = "none";
+      document.getElementById("photoStatus").textContent = "";
       render();
     }
 
@@ -296,11 +359,12 @@
     }
 
     function render() {
+      renderCats();
       const query = document.getElementById("q").value.toLowerCase();
       const onlyOk = document.getElementById("onlyOk").checked;
       const filtered = ITEMS.filter(i => {
         const okCat = currentCat === "Todos" || i.cat === currentCat;
-        const okText = i.name.toLowerCase().includes(query) || i.desc.toLowerCase().includes(query);
+        const okText = i.name.toLowerCase().includes(query) || (i.desc || "").toLowerCase().includes(query) || (i.cat || "").toLowerCase().includes(query);
         const okStock = !onlyOk || i.stock;
         return okCat && okText && okStock;
       });
@@ -311,11 +375,11 @@
           <img src="${i.img}" alt="${i.name}" onerror="this.src='https://placehold.co/600x400/121620/00e5ff?text=AT+STORE'" />
           <div class="card-body">
             <div class="meta">
-              <span class="tag">${i.cat}</span>
+              <span class="tag">${i.cat || "Producto"}</span>
               <span class="stock-pill ${i.stock ? "ok" : "no"}">${i.stock ? "Disponible" : "Sin stock"}</span>
             </div>
             <div class="title">${i.name}</div>
-            <div class="desc">${i.desc}</div>
+            <div class="desc">${i.desc || ""}</div>
             <div class="price">$${i.price.toLocaleString("es-AR")}</div>
             <button class="btn-primary" ${!i.stock ? "disabled style='opacity:0.4;cursor:not-allowed;'" : ""} onclick="addToCart(${i.id})">
               ${i.stock ? "Agregar al pedido" : "Sin stock"}
@@ -336,6 +400,7 @@
       doc.querySelector("#adminBox").classList.remove("show");
       doc.querySelector("#cartDrawer").classList.remove("open");
       doc.querySelector("#grid").innerHTML = "";
+      doc.querySelector("#catBar").innerHTML = "";
       doc.querySelector("#cartList").innerHTML = "";
       doc.querySelector("#data-block").textContent = `\n    const WHATSAPP = "${WHATSAPP}";\n    const CLAVE_ADMIN = "${CLAVE_ADMIN}";\n    let ITEMS = ${JSON.stringify(ITEMS, null, 2)};\n  `;
       const blob = new Blob(["<!DOCTYPE html>\n" + doc.outerHTML], { type: "text/html" });
